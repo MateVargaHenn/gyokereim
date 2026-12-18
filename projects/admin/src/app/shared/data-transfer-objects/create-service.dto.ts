@@ -4,6 +4,8 @@ export interface CreateServiceDto {
   description: string;
   slug: string;
   price: number;
+  originalPrice: number | null;
+  isUniquePrice: boolean;
   orderNumber: number;
   serviceStatusCode: number;
 }

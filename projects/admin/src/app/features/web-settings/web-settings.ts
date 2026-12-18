@@ -37,36 +37,77 @@ export class WebSettings implements OnInit {
   readonly tinyMceApiKey = environment.tinyMceApiKey;
 
   readonly shortEditorConfig: EditorComponent['init'] = {
-    height: 220,
+  height: 220,
+  width: '100%',
+  menubar: false,
+  toolbar_mode: 'sliding',
+
+  plugins: [
+    'link',
+    'wordcount'
+  ],
+
+  toolbar:
+    'undo redo | ' +
+    'bold italic | ' +
+    'link',
+
+  mobile: {
     menubar: false,
+    toolbar_mode: 'sliding'
+  },
 
-    plugins: [
-      'link',
-      'wordcount'
-    ],
+  content_style: `
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      overflow-wrap: anywhere;
+    }
 
-    toolbar:
-      'undo redo | ' +
-      'bold italic | ' +
-      'link'
-  };
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  `
+};
 
-  readonly detailedEditorConfig: EditorComponent['init'] = {
-    height: 500,
+readonly detailedEditorConfig: EditorComponent['init'] = {
+  height: 500,
+  width: '100%',
+  menubar: false,
+  toolbar_mode: 'sliding',
+
+  plugins: [
+    'lists',
+    'link',
+    'wordcount'
+  ],
+
+  toolbar:
+    'undo redo | blocks | ' +
+    'bold italic underline | ' +
+    'bullist numlist | ' +
+    'link | blockquote',
+
+  mobile: {
     menubar: false,
+    toolbar_mode: 'sliding',
+    height: 350
+  },
 
-    plugins: [
-      'lists',
-      'link',
-      'wordcount'
-    ],
+  content_style: `
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      overflow-wrap: anywhere;
+    }
 
-    toolbar:
-      'undo redo | blocks | ' +
-      'bold italic underline | ' +
-      'bullist numlist | ' +
-      'link | blockquote'
-  };
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  `
+};
 
   readonly isLoading = signal(false);
   readonly isSaving = signal(false);

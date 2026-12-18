@@ -1,11 +1,9 @@
-<section class="p-6">
-
-  <header class="mb-8">
+<section class="mx-auto w-full min-w-0 max-w-4xl">
+  <header class="mb-6 sm:mb-8">
     <h1 class="text-2xl font-bold text-gray-900">
       @if (isEditMode()) {
         Szolgáltatás szerkesztése
-      }
-      @else {
+      } @else {
         Új szolgáltatás
       }
     </h1>
@@ -17,46 +15,28 @@
 
   @if (error()) {
     <div
-      class="
-        mb-6
-        rounded-md
-        border border-red-200
-        bg-red-50
-        px-4 py-3
-        text-sm text-red-700
-      "
+      class="mb-6 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 [overflow-wrap:anywhere]"
+      role="alert"
     >
       {{ error() }}
     </div>
   }
 
   @if (isLoading()) {
-
-    <div class="py-12 text-center text-gray-500">
+    <div class="py-12 text-center text-gray-500" role="status">
       Betöltés...
     </div>
-
-  }
-  @else {
-
+  } @else {
     <form
       [formGroup]="form"
       (ngSubmit)="onSubmit()"
-      class="
-        max-w-4xl
-        space-y-6
-      "
+      [attr.aria-busy]="isSaving()"
+      class="min-w-0 space-y-5 sm:space-y-6"
     >
-
-      <div>
+      <div class="min-w-0">
         <label
           for="name"
-          class="
-            mb-1
-            block
-            text-sm font-medium
-            text-gray-700
-          "
+          class="mb-2 block text-sm font-medium text-gray-700"
         >
           Név
         </label>
@@ -65,24 +45,14 @@
           id="name"
           type="text"
           formControlName="name"
-          class="
-            w-full
-            rounded-md
-            border border-gray-300
-            px-3 py-2
-          "
+          class="min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-blue-500"
         />
       </div>
 
-      <div>
+      <div class="min-w-0">
         <label
           for="slug"
-          class="
-            mb-1
-            block
-            text-sm font-medium
-            text-gray-700
-          "
+          class="mb-2 block text-sm font-medium text-gray-700"
         >
           Slug
         </label>
@@ -91,125 +61,143 @@
           id="slug"
           type="text"
           formControlName="slug"
-          class="
-            w-full
-            rounded-md
-            border border-gray-300
-            px-3 py-2
-          "
+          aria-describedby="slug-preview"
+          class="min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-blue-500"
         />
 
-        <p class="mt-1 text-xs text-gray-500">
+        <p
+          id="slug-preview"
+          class="mt-2 text-xs text-gray-500 [overflow-wrap:anywhere]"
+        >
           /szolgaltatasok/{{ form.controls.slug.value }}
         </p>
       </div>
 
-      <div>
+      <div class="min-w-0">
         <label
           for="shortDescription"
-          class="
-            mb-1
-            block
-            text-sm font-medium
-            text-gray-700
-          "
+          class="mb-2 block text-sm font-medium text-gray-700"
         >
           Rövid leírás
         </label>
 
+        <textarea
+          id="shortDescription"
+          rows="4"
+          formControlName="shortDescription"
+          class="block min-h-28 w-full min-w-0 resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-blue-500"
+        ></textarea>
 
-      <editor
-        formControlName="shortDescription"
-        [apiKey]="tinyMceApiKey"
-        [init]="shortSummaryEditorConfig"
-      />
+        <div class="mt-2 flex justify-between gap-3 text-xs text-gray-500">
+          <span>Rövid leírás és SEO meta description.</span>
+          <span>{{ form.controls.shortDescription.value.length }} karakter</span>
+        </div>
       </div>
 
-      <div>
+      <div class="min-w-0">
         <label
           for="description"
-          class="
-            mb-1
-            block
-            text-sm font-medium
-            text-gray-700
-          "
+          class="mb-2 block text-sm font-medium text-gray-700"
         >
           Leírás
         </label>
 
-
-      <editor
-        formControlName="description"
-        [apiKey]="tinyMceApiKey"
-        [init]="contentEditorConfig"
-      />
-      </div>
-
-      <div>
-        <label
-          for="price"
-          class="
-            mb-1
-            block
-            text-sm font-medium
-            text-gray-700
-          "
-        >
-          Ár
-        </label>
-
-        <input
-          id="price"
-          type="number"
-          min="1"
-          formControlName="price"
-          class="
-            w-full
-            rounded-md
-            border border-gray-300
-            px-3 py-2
-          "
+        <editor
+          id="description"
+          class="block w-full min-w-0"
+          formControlName="description"
+          [apiKey]="tinyMceApiKey"
+          [init]="contentEditorConfig"
         />
       </div>
 
-            <div>
+      <div class="rounded-md border border-gray-200 bg-gray-50 p-4">
+        <label for="isUniquePrice" class="flex cursor-pointer items-center gap-3">
+          <input
+            id="isUniquePrice"
+            type="checkbox"
+            formControlName="isUniquePrice"
+            class="h-5 w-5 rounded border-gray-300 accent-gray-900"
+          />
+
+          <span class="text-sm font-medium text-gray-700">
+            Egyedi árazás
+          </span>
+        </label>
+
+        <p class="mt-2 text-sm text-gray-500">
+          A szolgáltatás fix ár helyett egyedi árajánlat alapján
+          vehető igénybe.
+        </p>
+      </div>
+
+      @if (!form.controls.isUniquePrice.value) {
+        <div class="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2">
+          <div class="min-w-0">
+            <label
+              for="originalPrice"
+              class="mb-2 block text-sm font-medium text-gray-700"
+            >
+              Eredeti ár (Ft)
+            </label>
+
+            <input
+              id="originalPrice"
+              type="number"
+              min="0.01"
+              step="0.01"
+              formControlName="originalPrice"
+              class="min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-blue-500"
+            />
+
+            <p class="mt-2 text-xs text-gray-500">
+              Opcionális, kedvezmény nélküli ár.
+            </p>
+          </div>
+
+          <div class="min-w-0">
+            <label
+              for="price"
+              class="mb-2 block text-sm font-medium text-gray-700"
+            >
+              Aktuális ár (Ft)
+            </label>
+
+            <input
+              id="price"
+              type="number"
+              min="0.01"
+              step="0.01"
+              formControlName="price"
+              class="min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-blue-500"
+            />
+          </div>
+        </div>
+      }
+
+      <div class="min-w-0">
         <label
           for="orderNumber"
-          class="
-            mb-1
-            block
-            text-sm font-medium
-            text-gray-700
-          "
+          class="mb-2 block text-sm font-medium text-gray-700"
         >
-        Megjelenési Sorrend
+          Megjelenési sorrend
         </label>
 
         <input
           id="orderNumber"
           type="number"
           min="1"
+          step="1"
+          inputmode="numeric"
           formControlName="orderNumber"
-          class="
-            w-full
-            rounded-md
-            border border-gray-300
-            px-3 py-2
-          "
+          class="min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-blue-500"
         />
       </div>
 
-
-      <div>
+      <div class="min-w-0">
         <label
           for="serviceStatusCode"
-          class="
-            mb-1
-            block
-            text-sm font-medium
-            text-gray-700
-          "
+          class="mb-2 block text-sm font-medium text-gray-700"
         >
           Állapot
         </label>
@@ -217,72 +205,37 @@
         <select
           id="serviceStatusCode"
           formControlName="serviceStatusCode"
-          class="
-            w-full
-            rounded-md
-            border border-gray-300
-            px-3 py-2
-          "
+          class="min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-blue-500 focus:outline-2 focus:outline-blue-500"
         >
-          <option [ngValue]="1">
-            Aktív
-          </option>
-
-          <option [ngValue]="0">
-            Inaktív
-          </option>
+          <option [ngValue]="1">Aktív</option>
+          <option [ngValue]="0">Inaktív</option>
         </select>
       </div>
 
-      <div class="flex gap-3">
-
+      <div class="flex flex-col gap-3 border-t border-gray-200 pt-5 sm:flex-row sm:justify-end">
         <button
           type="button"
           (click)="router.navigate(['/admin/szolgaltatasok'])"
-          class="
-            rounded-md
-            border border-gray-300
-            px-4 py-2
-            text-sm font-medium
-            text-gray-700
-            hover:bg-gray-50
-          "
+          [disabled]="isSaving()"
+          class="min-h-11 w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           Mégse
         </button>
 
         <button
           type="submit"
-          [disabled]="
-            form.invalid ||
-            isSaving()
-          "
-          class="
-            rounded-md
-            bg-gray-900
-            px-4 py-2
-            text-sm font-medium
-            text-white
-            hover:bg-gray-700
-            disabled:cursor-not-allowed
-            disabled:opacity-50
-          "
+          [disabled]="form.invalid || isSaving()"
+          class="min-h-11 w-full rounded-md bg-gray-900 px-4 py-3 text-sm font-medium text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           @if (isSaving()) {
             Mentés...
-          }
-          @else if (isEditMode()) {
+          } @else if (isEditMode()) {
             Módosítások mentése
-          }
-          @else {
+          } @else {
             Szolgáltatás létrehozása
           }
         </button>
-
       </div>
-
     </form>
-
   }
-
 </section>

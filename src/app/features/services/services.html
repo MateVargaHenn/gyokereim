@@ -1,6 +1,6 @@
 <section class="max-w-6xl mx-auto px-4 py-12">
   <div class="mb-10 text-center">
-    <h1 class="text-3xl md:text-4xl font-semibold mb-4">Családfakutatás – fedezze fel családja történetét</h1>
+    <h1 class="text-3xl md:text-4xl font-semibold mb-4">Családfakutatás árak és szolgáltatások</h1>
     <p class="text-base md:text-lg text-stone-700">
       Anyakönyvi és történeti források segítségével kutatjuk fel felmenőit és családja múltját. Válasszon kutatási csomagot, vagy kérjen segítséget a megfelelő kutatási mélység kiválasztásához.
     </p>
@@ -42,10 +42,32 @@
           <div class="mt-4 mb-5">
             <p class="text-sm text-stone-500">Csomag ára</p>
 
-            <p class="text-2xl font-semibold text-stone-900">
-              {{ service.price | number:'1.0-0':'hu-HU' }}
-              <span class="text-base font-normal">Ft</span>
-            </p>
+            @if (service.isUniquePrice) {
+              <p class="mt-2 text-2xl font-bold text-stone-900">
+                Egyedi árajánlat
+              </p>
+            } @else {
+              @if (service.originalPrice != null && service.originalPrice > service.price) {
+                <span class="mt-2 inline-flex rounded-full bg-emerald-100
+                            px-3 py-1 text-sm font-semibold text-emerald-800">
+                  {{ (1 - service.price / service.originalPrice) * 100
+                      | number:'1.0-0':'hu-HU' }}% kedvezmény
+                </span>
+              }
+
+              <div class="mt-2 flex flex-wrap items-baseline gap-3">
+                @if (service.originalPrice != null && service.originalPrice > service.price) {
+                  <del class="text-base text-stone-500">
+                    {{ service.originalPrice | number:'1.0-0':'hu-HU' }} Ft
+                  </del>
+                }
+
+                <p class="text-3xl font-bold text-stone-900">
+                  {{ service.price | number:'1.0-0':'hu-HU' }}
+                  <span class="text-lg font-medium">Ft</span>
+                </p>
+              </div>
+            }
           </div>
 
           <a
@@ -191,62 +213,6 @@
 </section>
 
 <section class="mx-auto max-w-5xl px-6 py-16">
-  <div class="rounded-2xl border border-stone-200 bg-white/60 p-8 md:p-10">
-    <h2 class="text-3xl font-semibold text-stone-900">
-      Családfakutatás árak
-    </h2>
-
-    <p class="mt-4 max-w-3xl leading-7 text-stone-600">
-      A családfakutatás ára a választott kutatási mélységtől függ.
-      A Gyökereim csomagjai előre meghatározott keretet adnak,
-      így már a megrendelés előtt látható, milyen költséggel számolhat.
-    </p>
-
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
-      <div>
-        <h3 class="text-lg font-semibold text-stone-900">
-          Átlátható csomagárak
-        </h3>
-
-        <p class="mt-2 leading-7 text-stone-600">
-          A csomagok eltérő kutatási mélységet kínálnak. A pontos ár minden szolgáltatásnál előre
-          megtekinthető.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="text-lg font-semibold text-stone-900">
-          20% előleg
-        </h3>
-
-        <p class="mt-2 leading-7 text-stone-600">
-          A kutatás megkezdéséhez a teljes csomagár 20%-ának
-          megfelelő előleg szükséges.
-        </p>
-      </div>
-    </div>
-
-    <div class="mt-8">
-      <a
-  routerLink="/szolgaltatasaim"
-  fragment="csomagok"
-  class="
-    inline-flex items-center justify-center
-    rounded-lg
-    border border-stone-300
-    px-5 py-2.5
-    font-medium text-stone-800
-    transition
-    hover:bg-stone-100
-  "
->
-  Csomagok és árak megtekintése
-</a>
-    </div>
-  </div>
-</section>
-
-<section class="mx-auto max-w-5xl px-6 py-16">
   <h2 class="text-3xl font-semibold text-stone-900">
     Gyakori kérdések a családfakutatásról
   </h2>
@@ -267,6 +233,24 @@
         Az aktuális csomagárak az oldal tetején találhatók.
         A kutatás megkezdéséhez a teljes csomagár 20%-ának
         megfelelő előleg szükséges.
+      </p>
+    </details>
+
+    <details
+      class="rounded-xl border border-stone-200 bg-white/60 p-5"
+    >
+      <summary
+        class="cursor-pointer font-semibold text-stone-900"
+      >
+        Miért szükséges előleget fizetnem?
+      </summary>
+
+      <p class="mt-4 leading-7 text-stone-600">
+        A családfakutatás időigényes, személyre szabott munka, amely már a kutatás megkezdésekor előkészületeket és forrásfeltárást igényel.
+
+        A megrendeléskor fizetendő <b>20%-os előleg</b> a kutatás megkezdéséhez szükséges munkavégzés fedezetét szolgálja, és egyben megerősíti a megrendelési szándékot.
+
+        Az előleg természetesen **beleszámít a teljes szolgáltatási díjba**, tehát nem jelent többletköltséget.
       </p>
     </details>
 

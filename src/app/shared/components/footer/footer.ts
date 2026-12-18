@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { APP_VERSION } from '@core/app-version';
 
 @Component({
   selector: 'app-footer',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './footer.html',
   styleUrl: './footer.css',
 })
-export class Footer {}
+export class Footer {
+  appVersion = APP_VERSION;
+}

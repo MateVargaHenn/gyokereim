@@ -8,7 +8,14 @@ import {
 import { DatePipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { EMPTY, expand, finalize, map, reduce } from 'rxjs';
+import {
+  EMPTY,
+  expand,
+  finalize,
+  map,
+  reduce,
+  timer,
+} from 'rxjs';
 
 import { OrdersService } from '../../core/services/orders.service';
 import { ServicesService } from '../../core/services/services.service';
@@ -98,9 +105,13 @@ export class Dashboard {
   };
 
   constructor() {
-    this.loadOrders();
-    this.loadServices();
-    this.loadPosts();
+    timer(0, 30_000)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.loadOrders();
+        this.loadServices();
+        this.loadPosts();
+      });
   }
 
   loadOrders(): void {
@@ -115,7 +126,9 @@ export class Dashboard {
         finalize(() => this.ordersLoading.set(false))
       )
       .subscribe({
-        next: orders => this.orders.set(orders),
+        next: orders => {
+          this.orders.set(orders.filter(x => x.orderStatusCode !== OrderStatusCode.Storno));
+        },
         error: () => this.ordersError.set(
           'A megrendeléseket nem sikerült betölteni.'
         ),

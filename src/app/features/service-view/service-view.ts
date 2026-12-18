@@ -19,6 +19,19 @@ export class ServiceView implements OnInit {
   slug?: string;
   isLoading = signal(true);
   error = signal<string | null>(null);
+  private readonly serviceDescriptions: Record<string, string> = {
+  'csaladfakutatas-5-generacioig':
+    'Családfakutatás az 5. generációig, legfeljebb 32 felmenő kutatásával. Ismerje meg a 144 000 Ft-os csomag részleteit és a megrendelés menetét!',
+
+  'csaladfakutatas-6-generacioig':
+    'Családfakutatás a 6. generációig, legfeljebb 64 felmenő kutatásával. Ismerje meg a 288 000 Ft-os csomag részleteit és feltételeit!',
+
+  'csaladfakutatas-7-generacioig':
+    'Családfakutatás a 7. generációig, legfeljebb 128 felmenő kutatásával. Ismerje meg az 576 000 Ft-os csomag részleteit és feltételeit!',
+
+  'neveredet':
+    'Néveredet-kutatás egy kiválasztott családi ágon, anyakönyvi és történeti források alapján. Ismerje meg a kutatás menetét és feltételeit!'
+};
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private seoService = inject(SeoService);
@@ -51,9 +64,8 @@ export class ServiceView implements OnInit {
         const pageTitle = `${data.name} | Gyökereim`;
 
         const description =
-          `Ismerje meg a(z) ${data.name} szolgáltatást! ` +
-          `Bánfi Zoltán Csaba családfakutató segítségével ` +
-          `fedezze fel családja történetét és felmenőit.`;
+          this.serviceDescriptions[this.slug!] ??
+          `${data.name} – családfakutatási szolgáltatás a Gyökereimnél. Ismerje meg a részleteket és a megrendelés feltételeit.`;
 
         this.title.setTitle(pageTitle);
 

@@ -53,48 +53,90 @@ export class ServiceForm {
     inject(Router);
 
     readonly tinyMceApiKey = environment.tinyMceApiKey;
-      readonly shortSummaryEditorConfig: EditorComponent['init'] = {
-        height: 250,
-        menubar: true,
-    
-        plugins: [
-          'lists',
-          'link',
-          'image',
-          'table',
-          'code',
-          'wordcount'
-        ],
-    
-        toolbar:
-          'undo redo | blocks | ' +
-          'bold italic underline | ' +
-          'alignleft aligncenter alignright | ' +
-          'bullist numlist | ' +
-          'link image table | ' +
-          'blockquote | code'
-      };
-      readonly contentEditorConfig: EditorComponent['init'] = {
-        height: 600,
-        menubar: true,
-    
-        plugins: [
-          'lists',
-          'link',
-          'image',
-          'table',
-          'code',
-          'wordcount'
-        ],
-    
-        toolbar:
-          'undo redo | blocks | ' +
-          'bold italic underline | ' +
-          'alignleft aligncenter alignright | ' +
-          'bullist numlist | ' +
-          'link image table | ' +
-          'blockquote | code'
-      };
+    readonly shortSummaryEditorConfig: EditorComponent['init'] = {
+      height: 250,
+      width: '100%',
+      menubar: true,
+      toolbar_mode: 'sliding',
+
+      plugins: [
+        'lists',
+        'link',
+        'image',
+        'table',
+        'code',
+        'wordcount'
+      ],
+
+      toolbar:
+        'undo redo | blocks | ' +
+        'bold italic underline | ' +
+        'alignleft aligncenter alignright | ' +
+        'bullist numlist | ' +
+        'link image table | ' +
+        'blockquote | code',
+
+      mobile: {
+        menubar: false,
+        toolbar_mode: 'sliding'
+      },
+
+      content_style: `
+        body {
+          font-family: Arial, sans-serif;
+          font-size: 16px;
+          overflow-wrap: anywhere;
+        }
+
+        img {
+          max-width: 100%;
+          height: auto;
+        }
+      `
+    };
+
+    readonly contentEditorConfig: EditorComponent['init'] = {
+      height: 600,
+      width: '100%',
+      menubar: true,
+      toolbar_mode: 'sliding',
+
+      plugins: [
+        'lists',
+        'link',
+        'image',
+        'table',
+        'code',
+        'wordcount'
+      ],
+
+      toolbar:
+        'undo redo | blocks | ' +
+        'bold italic underline | ' +
+        'alignleft aligncenter alignright | ' +
+        'bullist numlist | ' +
+        'link image table | ' +
+        'blockquote | code',
+
+      mobile: {
+        menubar: false,
+        toolbar_mode: 'sliding',
+        height: 400
+      },
+
+      content_style: `
+        body {
+          font-family: Arial, sans-serif;
+          font-size: 16px;
+          overflow-wrap: anywhere;
+        }
+
+        img {
+          max-width: 100%;
+          height: auto;
+        }
+      `
+    };
 
   serviceId: number | null = null;
 
@@ -133,9 +175,16 @@ export class ServiceForm {
       0,
       [
         Validators.required,
-        Validators.min(1)
+        Validators.min(0.01)
       ]
     ],
+
+    originalPrice: this.formBuilder.control<number | null>(
+      null,
+      Validators.min(0.01)
+    ),
+
+    isUniquePrice: [false],
 
     orderNumber: [
       0,
@@ -150,8 +199,11 @@ export class ServiceForm {
     ]
   });
 
+  originalPrice = signal(0);
+
   ngOnInit(): void {
     this.initializeSlugGeneration();
+    this.initializePricing();
     
     const id =
       this.route.snapshot.paramMap.get('id');
@@ -192,11 +244,12 @@ export class ServiceForm {
               service.description,
             slug: service.slug,
             price: service.price,
+            originalPrice: service.originalPrice,
+            isUniquePrice: service.isUniquePrice,
             orderNumber: service.orderNumber,
             serviceStatusCode:
               service.serviceStatusCode
           });
-
           this.form.markAsPristine();
 
           this.isLoading.set(false);
@@ -233,7 +286,11 @@ export class ServiceForm {
       description:
         value.description,
       slug: value.slug,
-      price: value.price,
+      price: value.isUniquePrice ? 0 : value.price,
+      originalPrice: value.isUniquePrice
+        ? null
+        : value.originalPrice,
+      isUniquePrice: value.isUniquePrice,
       orderNumber: value.orderNumber,
       serviceStatusCode:
         value.serviceStatusCode
@@ -269,6 +326,19 @@ export class ServiceForm {
         this.isSaving.set(false);
       }
     });
+  }
+
+  private initializePricing(): void {
+    this.form.controls.isUniquePrice.valueChanges
+      .subscribe(isUniquePrice => {
+        if (isUniquePrice) {
+          this.form.controls.price.disable();
+          this.form.controls.originalPrice.disable();
+        } else {
+          this.form.controls.price.enable();
+          this.form.controls.originalPrice.enable();
+        }
+      });
   }
 
   private initializeSlugGeneration(): void {

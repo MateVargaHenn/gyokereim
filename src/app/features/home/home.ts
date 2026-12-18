@@ -9,12 +9,7 @@ import { WebSettingsService } from '@core/services/web-settings.service';
 import { PostItemDto } from '@shared/data-transfer-objects/post-item.dto';
 import { ServiceDto } from '@shared/data-transfer-objects/service.dto';
 import { DecimalPipe } from '@angular/common';
-
-declare const gtag: (
-  command: 'event',
-  eventName: string,
-  parameters?: Record<string, unknown>
-) => void;
+import { Analytics } from '@core/services/analytics.service';
 
 
 @Component({
@@ -107,21 +102,14 @@ export class Home implements OnInit {
        },
     });
   }
+private readonly analyticsService = inject(Analytics);
 
 trackContactClick(): void {
-  if (typeof gtag !== 'function') return;
-
-  gtag('event', 'contact_cta_click', {
-    cta_location: 'home',
-  });
+  this.analyticsService.trackContactClick('home');
 }
 
 trackServicesClick(): void {
-  if (typeof gtag !== 'function') return;
-
-  gtag('event', 'services_cta_click', {
-    cta_location: 'home',
-  });
+  this.analyticsService.trackServicesClick('home');
 }
 }
 

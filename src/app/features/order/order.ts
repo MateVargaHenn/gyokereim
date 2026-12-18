@@ -1,6 +1,7 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Analytics } from '@core/services/analytics.service';
 import { ServicesService } from '@core/services/services.service';
 import { OrderDto } from '@shared/data-transfer-objects/order.dto';
 import { ServiceDto } from '@shared/data-transfer-objects/service.dto';
@@ -18,6 +19,8 @@ export class Order {
   isLoading = signal(true);
   slug: string = '';
   FormBuilder = inject(FormBuilder);
+  private readonly analyticsService = inject(Analytics);
+  private serviceId?: number;
   submitted: WritableSignal<boolean> = signal(false);
   serverError: WritableSignal<boolean> = signal(false);
   protected orderFormGroup = new FormGroup({
@@ -68,6 +71,7 @@ export class Order {
       
       this.services.getServiceBySlug(this.slug ?? '').subscribe({
         next: (data: ServiceDto | undefined) => {
+          this.serviceId = data?.id;
           this.service$.set(data);
           this.isLoading.set(false);
         },
@@ -87,6 +91,8 @@ export class Order {
         this.services.sendOrder(orderDto).subscribe({
           next: () => {
             this.submitted.set(true);
+
+            this.analyticsService.trackOrderSuccess(this.serviceId!);
           },
           error: () => {
             this.serverError.set(true);

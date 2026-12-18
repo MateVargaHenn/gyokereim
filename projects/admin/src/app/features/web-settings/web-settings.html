@@ -1,46 +1,32 @@
-<section class="mx-auto max-w-5xl p-8">
-
-  <div class="mb-8">
-    <h1 class="text-3xl font-semibold text-gray-900">
+<section class="mx-auto w-full min-w-0 max-w-5xl">
+  <header class="mb-6 sm:mb-8">
+    <h1 class="text-2xl font-semibold text-gray-900 sm:text-3xl">
       Web beállítások
     </h1>
 
-    <p class="mt-2 text-gray-600">
+    <p class="mt-2 text-sm text-gray-600 sm:text-base">
       A weboldalon megjelenő általános tartalmak szerkesztése.
     </p>
-  </div>
+  </header>
 
   @if (isLoading()) {
-    <p class="text-gray-600">
+    <p class="py-12 text-center text-gray-600" role="status">
       Betöltés...
     </p>
-  }
-  @else {
-
+  } @else {
     <form
       [formGroup]="form"
       (ngSubmit)="save()"
-      class="space-y-8"
+      [attr.aria-busy]="isSaving()"
+      class="min-w-0 space-y-6 sm:space-y-8"
     >
-
-      <div
-        class="
-          rounded-xl
-          border
-          border-gray-200
-          bg-white
-          p-6
-          shadow-sm
-        "
-      >
-
-        <h2 class="mb-6 text-xl font-semibold text-gray-900">
+      <section class="min-w-0 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+        <h2 class="mb-5 text-xl font-semibold text-gray-900 sm:mb-6">
           Rólam
         </h2>
 
-        <div class="space-y-6">
-
-          <div>
+        <div class="min-w-0 space-y-5 sm:space-y-6">
+          <div class="min-w-0">
             <label
               for="introduceTitle"
               class="mb-2 block text-sm font-medium text-gray-700"
@@ -52,18 +38,11 @@
               id="introduceTitle"
               type="text"
               formControlName="introduceTitle"
-              class="
-                w-full
-                rounded-md
-                border
-                border-gray-300
-                px-3
-                py-2
-              "
-            >
+              class="min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-gray-600 focus:outline-2 focus:outline-gray-600"
+            />
           </div>
 
-          <div>
+          <div class="min-w-0">
             <label
               for="introduceSubtitle"
               class="mb-2 block text-sm font-medium text-gray-700"
@@ -75,54 +54,53 @@
               id="introduceSubtitle"
               type="text"
               formControlName="introduceSubtitle"
-              class="
-                w-full
-                rounded-md
-                border
-                border-gray-300
-                px-3
-                py-2
-              "
-            >
+              class="min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-gray-600 focus:outline-2 focus:outline-gray-600"
+            />
           </div>
 
-        <div>
-        <label
-            class="mb-2 block text-sm font-medium text-gray-700"
-        >
-            Rövid bemutatkozás
-        </label>
+          <div class="min-w-0">
+            <label
+              for="introduceShort"
+              class="mb-2 block text-sm font-medium text-gray-700"
+            >
+              Rövid bemutatkozás
+            </label>
 
-        <editor
-            formControlName="introduceShort"
-            [apiKey]="tinyMceApiKey"
-            [init]="shortEditorConfig"
-        />
+            <editor
+              id="introduceShort"
+              class="block w-full min-w-0"
+              formControlName="introduceShort"
+              [apiKey]="tinyMceApiKey"
+              [init]="shortEditorConfig"
+            />
 
-        <p class="mt-1 text-xs text-gray-500">
-            Ez a szöveg jelenik meg a kezdőlapon.
-        </p>
-        </div>
+            <p class="mt-2 text-xs text-gray-500">
+              Ez a szöveg jelenik meg a kezdőlapon.
+            </p>
+          </div>
 
-        <div>
-        <label
-            class="mb-2 block text-sm font-medium text-gray-700"
-        >
-            Részletes bemutatkozás
-        </label>
+          <div class="min-w-0">
+            <label
+              for="introduce"
+              class="mb-2 block text-sm font-medium text-gray-700"
+            >
+              Részletes bemutatkozás
+            </label>
 
-        <editor
-            formControlName="introduce"
-            [apiKey]="tinyMceApiKey"
-            [init]="detailedEditorConfig"
-        />
+            <editor
+              id="introduce"
+              class="block w-full min-w-0"
+              formControlName="introduce"
+              [apiKey]="tinyMceApiKey"
+              [init]="detailedEditorConfig"
+            />
 
-        <p class="mt-1 text-xs text-gray-500">
-            Ez a tartalom jelenik meg a Rólam oldalon.
-        </p>
-        </div>
+            <p class="mt-2 text-xs text-gray-500">
+              Ez a tartalom jelenik meg a Rólam oldalon.
+            </p>
+          </div>
 
-          <div>
+          <div class="min-w-0">
             <label
               for="introduceQuote"
               class="mb-2 block text-sm font-medium text-gray-700"
@@ -134,18 +112,11 @@
               id="introduceQuote"
               formControlName="introduceQuote"
               rows="3"
-              class="
-                w-full
-                rounded-md
-                border
-                border-gray-300
-                px-3
-                py-2
-              "
+              class="min-h-28 w-full min-w-0 resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-gray-600 focus:outline-2 focus:outline-gray-600"
             ></textarea>
           </div>
 
-          <div>
+          <div class="min-w-0">
             <label
               for="introduceImage"
               class="mb-2 block text-sm font-medium text-gray-700"
@@ -157,33 +128,24 @@
               id="introduceImage"
               type="text"
               formControlName="introduceImage"
-              class="
-                w-full
-                rounded-md
-                border
-                border-gray-300
-                px-3
-                py-2
-              "
-            >
+              aria-describedby="introduce-image-help"
+              class="min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 focus:border-gray-600 focus:outline-2 focus:outline-gray-600"
+            />
 
-            <p class="mt-1 text-sm text-gray-500">
+            <p
+              id="introduce-image-help"
+              class="mt-2 text-xs text-gray-500"
+            >
               Például: about.jpg
             </p>
           </div>
-
         </div>
-      </div>
+      </section>
 
       @if (error()) {
         <div
-          class="
-            rounded-md
-            bg-red-50
-            p-4
-            text-sm
-            text-red-700
-          "
+          class="rounded-md bg-red-50 p-4 text-sm text-red-700 [overflow-wrap:anywhere]"
+          role="alert"
         >
           {{ error() }}
         </div>
@@ -191,45 +153,26 @@
 
       @if (success()) {
         <div
-          class="
-            rounded-md
-            bg-green-50
-            p-4
-            text-sm
-            text-green-700
-          "
+          class="rounded-md bg-green-50 p-4 text-sm text-green-700 [overflow-wrap:anywhere]"
+          role="status"
         >
           {{ success() }}
         </div>
       }
 
-      <div class="flex justify-end">
+      <div class="flex sm:justify-end">
         <button
           type="submit"
           [disabled]="isSaving()"
-          class="
-            cursor-pointer
-            rounded-md
-            bg-gray-800
-            px-5
-            py-2.5
-            font-semibold
-            text-white
-            hover:bg-gray-700
-            disabled:cursor-not-allowed
-            disabled:opacity-50
-          "
+          class="min-h-11 w-full cursor-pointer rounded-md bg-gray-800 px-5 py-3 font-semibold text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           @if (isSaving()) {
             Mentés...
-          }
-          @else {
+          } @else {
             Mentés
           }
         </button>
       </div>
-
     </form>
   }
-
 </section>

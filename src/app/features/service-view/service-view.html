@@ -32,32 +32,32 @@
       ></div>
 
       <div class="mt-4 mb-5">
-        <p class="text-sm text-stone-500">
-          Csomag ára
-        </p>
+        <p class="text-sm text-stone-500">Csomag ára</p>
 
-        <p class="text-2xl font-semibold text-stone-900">
-          {{ service$()?.price | number:'1.0-0':'hu-HU' }}
-          <span class="text-base font-normal">Ft</span>
-        </p>
+        @if (service$()?.isUniquePrice) {
+          <p class="text-2xl font-semibold text-stone-900">
+            Egyedi árajánlat
+          </p>
+        } @else {
+          <p class="text-2xl font-semibold text-stone-900">
+            {{ service$()?.price | number:'1.0-0':'hu-HU' }}
+            <span class="text-base font-normal">Ft</span>
+          </p>
+        }
       </div>
 
       <a
-        [routerLink]="['/megrendeles', service$()?.slug]"
+        [routerLink]="service$()?.isUniquePrice
+          ? ['/kapcsolat']
+          : ['/konzultacio', service$()?.slug]"
         class="
-          mt-auto
-          inline-flex justify-center items-center
-          rounded-lg
-          bg-stone-900
-          px-4 py-2
-          text-white
-          font-medium
-          hover:bg-stone-700
-          transition
-          cursor-pointer
+          mt-auto inline-flex justify-center items-center
+          rounded-lg bg-stone-900 px-4 py-2
+          text-white font-medium hover:bg-stone-700
+          transition cursor-pointer
         "
       >
-        Megrendelem
+        {{ service$()?.isUniquePrice ? 'Árajánlatot kérek' : 'Érdeklődöm' }}
       </a>
     }
   </div>

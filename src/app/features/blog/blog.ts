@@ -40,7 +40,7 @@ export class Blog implements OnInit {
 
     ngOnInit(): void {
       this.route.queryParamMap.subscribe(params => {
-        const page = Number(params.get('page') ?? 1);
+        const page = Number(params.get('oldal') ?? 1);
 
         this.blogService.getPosts(page).subscribe({
           next: (data: PagedResult<PostItemDto> | undefined) => {

@@ -1,6 +1,7 @@
 <app-cookie-panel></app-cookie-panel>
 <app-chat></app-chat>
-@if(isComponent('kezdolap')) {
+@if(isComponent('kezdolap')
+    || isComponent('')) {
 <section class="hero-section">
   <!-- hero szöveg, cím, CTA -->
    <app-tree-root></app-tree-root>

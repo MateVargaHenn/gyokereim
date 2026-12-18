@@ -1,4 +1,5 @@
 import { Component, inject, signal, WritableSignal, afterNextRender } from '@angular/core';
+import { Analytics } from '@core/services/analytics.service';
 import { SeoService } from '@core/services/seo-service';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { SendContactMessageRequestDto } from '@shared/data-transfer-objects/send-contact-message-request.dto';
@@ -36,6 +37,7 @@ export class Contact {
   private readonly seoService = inject(SeoService);
   private readonly route = inject(ActivatedRoute);
   protected readonly isPackageSelection = signal(false);
+  private readonly analyticsService = inject(Analytics);
 
   constructor() {
     
@@ -68,6 +70,7 @@ export class Contact {
       const formData = this.contactFormGroup.value as SendContactMessageRequestDto;
       this.contactService.sendContactForm(formData, this.attachment).subscribe({
         next: (response) => {
+          this.analyticsService.trackContactSuccess();
           this.submitted.set(true);
           this.contactFormGroup.reset();
           if (this.turnstileWidgetId) {

@@ -1,116 +1,12 @@
-<section class="max-w-5xl mx-auto px-6 py-12">
-    <h2 class="text-3xl font-semibold text-center">
-        Gyökereim – ismerje meg családja történetét
-    </h2>
-
-    <p class="mt-4 text-center">
-        Segítek felkutatni felmenőit, családja múltját és az
-        anyakönyvekben rejlő történeteket.
-    </p>
-</section>
-
-<section class="mx-auto max-w-4xl px-6 py-12 text-center">
-  <h1
-    class="text-4xl font-semibold tracking-tight text-stone-900 md:text-5xl"
-  >
+<section class="mx-auto max-w-3xl px-4 py-12 text-center">
+  <h1 class="mb-6 text-3xl font-bold tracking-tight text-stone-900 md:text-5xl">
     Családja történetének nyomában
   </h1>
 
-  <p
-    class="
-      mx-auto mt-6 max-w-3xl
-      text-lg leading-8
-      text-stone-600
-    "
-  >
-  Nevem Bánfi Zoltán Csaba, családfakutatóként segítek feltárni felmenőit és családja történetét.
+  <p class="mx-auto max-w-2xl font-serif text-xl italic leading-relaxed text-stone-700 md:text-2xl">
+    Kik voltak az ősei? Hol éltek, mivel foglalkoztak,
+    és milyen történeteket őriznek a régi dokumentumok?
   </p>
-</section>
-
-<section class="bg-stone-50 py-16">
-  <div class="mx-auto max-w-7xl px-6">
-
-    <div class="mx-auto mb-10 max-w-3xl text-center">
-      <h2
-        class="text-3xl font-semibold text-stone-900"
-      >
-        Melyik családfakutatási csomag illik Önhöz?
-      </h2>
-
-      <p class="mt-4 leading-7 text-stone-600">
-        A csomagok eltérő kutatási mélységet kínálnak.
-        Ha nem tudja, melyik lenne megfelelő, nem kell előre
-        eldöntenie: segítünk kiválasztani.
-      </p>
-    </div>
-
-@if (services$().length === 0) {
-      <p class="text-[#6b5845]">
-        Jelenleg nincs megjeleníthető szolgáltatás.
-      </p>
-    }
-
-    @else {
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-        @for (service of services$(); track service.id) {
-          <div
-            class="
-              flex flex-col h-full
-    rounded-2xl
-    border border-stone-200
-    bg-white/70
-    shadow-sm
-    p-6
-    transition-all duration-300
-    hover:-translate-y-1
-    hover:shadow-lg
-            "
-          >
-            <h3 class="text-xl font-semibold mb-3 text-stone-900">
-              {{ service.name }}
-            </h3>
-
-            <div class="text-stone-700 leading-relaxed mb-4" [innerHTML]="service.shortDescription">
-            </div>
-          <div class="mt-4 mb-5">
-            <p class="text-sm text-stone-500">Csomag ára</p>
-
-            <p class="text-2xl font-semibold text-stone-900">
-              {{ service.price | number:'1.0-0':'hu-HU' }}
-              <span class="text-base font-normal">Ft</span>
-            </p>
-          </div>
-            <a
-              [routerLink]="['/szolgaltatasaim', service.slug]"
-              class="
-                mt-auto inline-flex justify-center items-center rounded-lg bg-stone-900 px-4 py-2 text-white font-medium hover:bg-stone-700 transition
-              "
-            >
-              Bővebben
-            </a>
-          </div>
-        }
-
-      </div>
-    }
-  </div>
-  <div class="mt-10 text-center">
-  <a
-    routerLink="/kapcsolat"
-    class="
-      inline-flex items-center justify-center
-      rounded-lg
-      bg-stone-900
-      px-6 py-3
-      font-medium text-white
-      transition
-      hover:bg-stone-700
-    "
-  >
-    Segítséget kérek a csomagválasztáshoz
-  </a>
-</div>
 </section>
 
 <section
@@ -162,9 +58,9 @@
   }
 
   <div class="about-text text-center sm:text-left">
-    <p class="text-[12px] mb-4 uppercase">
-      Rólam
-    </p>
+    <h2 class="mb-4 text-2xl font-semibold text-stone-900">
+      Ismerje meg a családfakutatót
+    </h2>
 
     @if (aboutShortDescription(); as shortDescription) {
       <div
@@ -194,7 +90,9 @@
       gap-6
     "
   >
-
+    <h2 class="w-full text-center sm:text-left text-2xl font-semibold text-stone-900">
+      Miért érdemes engem választania?
+    </h2>
     <div class="flex flex-row items-start sm:items-center gap-4 w-full">
       <div
         class="
@@ -216,11 +114,11 @@
 
       <div>
         <h3 class="text-base sm:text-lg font-semibold">
-          Történetközpontú megközelítés
+          Történetközpontú kutatás
         </h3>
 
         <p class="text-sm">
-          A közeli gyökerei lesznek a kiindulópontok a családfakutatás során.
+          Nem csupán neveket és évszámokat keresek: célom, hogy a fennmaradt dokumentumok segítségével családja múltját is megismerhesse.
         </p>
       </div>
     </div>
@@ -246,11 +144,11 @@
 
       <div>
         <h3 class="text-base sm:text-lg font-semibold">
-          Empatikus kísérés
+          Személyes kapcsolattartás
         </h3>
 
         <p class="text-sm">
-          Figyelemmel kísérem önt a családfakutatás során.
+          A kutatás során közvetlenül velem tarthatja a kapcsolatot, és felteheti a felmerülő kérdéseit.
         </p>
       </div>
     </div>
@@ -274,14 +172,396 @@
 
       <div>
         <h3 class="text-base sm:text-lg font-semibold">
-          Biztos források
+          Hiteles történeti források
         </h3>
 
         <p class="text-sm">
-          Többéves tapasztalattal rendelkezem anyakönyvi- és
-          másodlagos források felkutatása terén.
+          A családi kapcsolatokat anyakönyvi, levéltári és más történeti dokumentumok alapján igyekszem feltárni.
         </p>
       </div>
+    </div>
+
+  </div>
+</section>
+
+<section
+  aria-labelledby="about-genealogy-title"
+  class="w-full border-b border-[#f2dfc5] bg-[#faf7f2] px-4 py-16 md:px-8 md:py-20"
+>
+  <div class="mx-auto max-w-4xl">
+
+    <div class="mb-10 text-center">
+      <h2
+        id="about-genealogy-title"
+        class="text-3xl font-semibold tracking-tight text-stone-900 md:text-4xl"
+      >
+        Mit jelent a családfakutatás?
+      </h2>
+
+      <div
+        class="mx-auto mt-5 h-1 w-16 rounded-full bg-[#b99b75]"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <div class="space-y-6 text-base leading-8 text-stone-700 md:text-lg">
+
+      <p>
+        A családfakutatás nem csupán nevek és évszámok összegyűjtését
+        jelenti. Lehetőséget ad arra, hogy közelebb kerüljünk
+        elődeink életéhez, megismerjük származásunkat, és feltárjuk
+        azokat a családi kapcsolatokat, amelyek az évtizedek vagy
+        évszázadok során feledésbe merültek.
+      </p>
+
+      <p>
+        A kutatás kiindulópontját gyakran a családban megőrzött
+        történetek, fényképek és dokumentumok jelentik.
+        Ezeket anyakönyvi bejegyzések, levéltári iratok és
+        más történeti források egészíthetik ki.
+      </p>
+
+      <p>
+        A fennmaradt dokumentumokból megtudhatjuk, hol éltek
+        felmenőink, milyen foglalkozást űztek, vagy hogyan
+        változott családunk története a különböző korszakokban.
+      </p>
+
+      <p class="font-medium text-stone-900">
+        Minden család múltja egyedi. A családfakutatás célja,
+        hogy ezt a történetet a rendelkezésre álló források
+        segítségével minél pontosabban megismerhessük.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="bg-stone-50 py-16">
+  <div class="mx-auto max-w-7xl px-6">
+
+    <div class="mx-auto mb-10 max-w-3xl text-center">
+      <h2
+        class="text-3xl font-semibold text-stone-900"
+      >
+        Melyik családfakutatási csomag illik Önhöz?
+      </h2>
+
+      <p class="mt-4 leading-7 text-stone-600">
+        A csomagok eltérő kutatási mélységet kínálnak.
+        Ha nem tudja, melyik lenne megfelelő, nem kell előre
+        eldöntenie: segítünk kiválasztani.
+      </p>
+    </div>
+
+@if (services$().length === 0) {
+      <p class="text-[#6b5845]">
+        Jelenleg nincs megjeleníthető szolgáltatás.
+      </p>
+    }
+
+    @else {
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        @for (service of services$(); track service.id) {
+          <div
+            class="
+              flex flex-col h-full
+              rounded-2xl
+              border border-stone-200
+              bg-white/70
+              shadow-sm
+              p-6
+              transition-all duration-300
+              hover:-translate-y-1
+              hover:shadow-lg
+            "
+          >
+            <h3 class="text-xl font-semibold mb-3 text-stone-900">
+              {{ service.name }}
+            </h3>
+
+            <div class="text-stone-700 leading-relaxed mb-4" [innerHTML]="service.shortDescription">
+            </div>
+                    <div class="mt-4 mb-5">
+            <p class="text-sm text-stone-500">Csomag ára</p>
+
+            @if (service.isUniquePrice) {
+              <p class="mt-2 text-2xl font-bold text-stone-900">
+                Egyedi árajánlat
+              </p>
+            } @else {
+              @if (service.originalPrice != null && service.originalPrice > service.price) {
+                <span class="mt-2 inline-flex rounded-full bg-emerald-100
+                            px-3 py-1 text-sm font-semibold text-emerald-800">
+                  {{ (1 - service.price / service.originalPrice) * 100
+                      | number:'1.0-0':'hu-HU' }}% kedvezmény
+                </span>
+              }
+
+              <div class="mt-2 flex flex-wrap items-baseline gap-3">
+                @if (service.originalPrice != null && service.originalPrice > service.price) {
+                  <del class="text-base text-stone-500">
+                    {{ service.originalPrice | number:'1.0-0':'hu-HU' }} Ft
+                  </del>
+                }
+
+                <p class="text-3xl font-bold text-stone-900">
+                  {{ service.price | number:'1.0-0':'hu-HU' }}
+                  <span class="text-lg font-medium">Ft</span>
+                </p>
+              </div>
+            }
+          </div>
+            <a
+              [routerLink]="['/szolgaltatasaim', service.slug]"
+              class="
+                mt-auto inline-flex justify-center items-center rounded-lg bg-stone-900 px-4 py-2 text-white font-medium hover:bg-stone-700 transition
+              "
+            >
+              Bővebben
+            </a>
+          </div>
+        }
+
+      </div>
+    }
+  </div>
+  <div class="mt-10 text-center">
+  <a
+    routerLink="/kapcsolat"
+    class="
+      inline-flex items-center justify-center
+      rounded-lg
+      bg-stone-900
+      px-6 py-3
+      font-medium text-white
+      transition
+      hover:bg-stone-700
+    "
+  >
+    Segítséget kérek a csomagválasztáshoz
+  </a>
+</div>
+</section>
+
+<section
+  aria-labelledby="research-process-title"
+  class="w-full border-b border-[#f2dfc5] bg-white px-4 py-16 md:px-8 md:py-20"
+>
+  <div class="mx-auto max-w-6xl">
+
+    <div class="mx-auto mb-12 max-w-3xl text-center">
+      <h2
+        id="research-process-title"
+        class="text-3xl font-semibold tracking-tight text-stone-900 md:text-4xl"
+      >
+        Hogyan zajlik a családfakutatás?
+      </h2>
+
+      <p class="mt-4 leading-7 text-stone-600">
+        A családfakutatás több egymásra épülő lépésből áll.
+        Ismerje meg, hogyan jutunk el az első információktól
+        családja múltjának feltárásáig.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+      <!-- 1. lépés -->
+      <article class="rounded-2xl border border-stone-200 bg-[#faf7f2] p-6 md:p-8">
+        <span class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#f2dfc5] text-xl font-bold text-stone-800">
+          01
+        </span>
+
+        <h3 class="mb-4 text-xl font-semibold text-stone-900">
+          Kapcsolatfelvétel és igényfelmérés
+        </h3>
+
+        <p class="leading-8 text-stone-700">
+          A kutatás első lépése annak tisztázása, hogy családja
+          múltjának mely részét szeretné megismerni.
+          Megbeszéljük a rendelkezésre álló információkat,
+          az ismert felmenőket és a kutatás kívánt mélységét.
+        </p>
+      </article>
+
+      <!-- 2. lépés -->
+      <article class="rounded-2xl border border-stone-200 bg-[#faf7f2] p-6 md:p-8">
+        <span class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#f2dfc5] text-xl font-bold text-stone-800">
+          02
+        </span>
+
+        <h3 class="mb-4 text-xl font-semibold text-stone-900">
+          A kutatás kiindulópontjának meghatározása
+        </h3>
+
+        <p class="leading-8 text-stone-700">
+          A családi dokumentumok, ismert nevek, születési
+          helyek és időpontok segíthetnek az első levéltári
+          vagy anyakönyvi bejegyzések azonosításában.
+          Minél pontosabbak a kiinduló adatok, annál könnyebben
+          megkezdhető a források felkutatása.
+        </p>
+      </article>
+
+      <!-- 3. lépés -->
+      <article class="rounded-2xl border border-stone-200 bg-[#faf7f2] p-6 md:p-8">
+        <span class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#f2dfc5] text-xl font-bold text-stone-800">
+          03
+        </span>
+
+        <h3 class="mb-4 text-xl font-semibold text-stone-900">
+          Anyakönyvi és levéltári kutatás
+        </h3>
+
+        <p class="leading-8 text-stone-700">
+          A rendelkezésre álló történeti dokumentumok alapján
+          megkezdődik a családi kapcsolatok feltárása.
+          A különböző források adatait összevetem,
+          különösen akkor, ha azonos nevű személyek vagy
+          hiányos bejegyzések nehezítik az azonosítást.
+        </p>
+      </article>
+
+      <!-- 4. lépés -->
+      <article class="rounded-2xl border border-stone-200 bg-[#faf7f2] p-6 md:p-8">
+        <span class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#f2dfc5] text-xl font-bold text-stone-800">
+          04
+        </span>
+
+        <h3 class="mb-4 text-xl font-semibold text-stone-900">
+          Az eredmények összegzése
+        </h3>
+
+        <p class="leading-8 text-stone-700">
+          A kutatás végén az előkerült információkat összegzem,
+          hogy áttekinthetőbbé váljon családja története.
+          A feltárható adatok mennyisége mindig a fennmaradt
+          és hozzáférhető történeti forrásoktól függ.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="mt-12 text-center">
+      <a
+        routerLink="/kapcsolat"
+        class="inline-flex items-center justify-center rounded-lg bg-stone-900 px-6 py-3 font-medium text-white transition hover:bg-stone-700"
+      >
+        Érdeklődöm a családfakutatásról
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section
+  aria-labelledby="faq-title"
+  class="w-full border-b border-[#f2dfc5] bg-[#faf7f2] px-4 py-16 md:px-8"
+>
+  <div class="mx-auto max-w-4xl">
+
+    <div class="mb-10 text-center">
+      <h2
+        id="faq-title"
+        class="text-3xl font-semibold text-stone-900 md:text-4xl"
+      >
+        Gyakran ismételt kérdések
+      </h2>
+
+      <p class="mt-4 leading-7 text-stone-600">
+        Néhány fontos tudnivaló a családfakutatás
+        megkezdése előtt.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+
+      <details
+        class="group rounded-xl border border-stone-200 bg-white p-5"
+      >
+        <summary
+          class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-stone-900 [&::-webkit-details-marker]:hidden"
+        >
+          Milyen adatok szükségesek a kutatáshoz?
+
+          <span
+            aria-hidden="true"
+            class="text-2xl transition-transform group-open:rotate-45"
+          >
+            +
+          </span>
+        </summary>
+
+        <p class="mt-4 leading-7 text-stone-700">
+          A felmenők neve, születési helye és hozzávetőleges
+          születési ideje jó kiindulópont lehet.
+          Régi családi dokumentumok és anyakönyvi kivonatok
+          szintén segíthetik a kutatást.
+          Nem szükséges azonban minden információt előre ismernie.
+        </p>
+      </details>
+
+      <details
+        class="group rounded-xl border border-stone-200 bg-white p-5"
+      >
+        <summary
+          class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-stone-900 [&::-webkit-details-marker]:hidden"
+        >
+          Meddig lehet visszakutatni a családfát?
+
+          <span
+            aria-hidden="true"
+            class="text-2xl transition-transform group-open:rotate-45"
+          >
+            +
+          </span>
+        </summary>
+
+        <p class="mt-4 leading-7 text-stone-700">
+          A kutatás mélysége a fennmaradt anyakönyvektől,
+          levéltári iratoktól és más történeti forrásoktól függ.
+          Egyes családok története több évszázadra is
+          visszavezethető, de ez nem minden esetben garantálható.
+        </p>
+      </details>
+
+      <details
+        class="group rounded-xl border border-stone-200 bg-white p-5"
+      >
+        <summary
+          class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-stone-900 [&::-webkit-details-marker]:hidden"
+        >
+          Mi történik, ha nem találhatók meg bizonyos felmenők?
+
+          <span
+            aria-hidden="true"
+            class="text-2xl transition-transform group-open:rotate-45"
+          >
+            +
+          </span>
+        </summary>
+
+        <p class="mt-4 leading-7 text-stone-700">
+          Előfordulhat, hogy egyes dokumentumok hiányoznak,
+          megsérültek vagy megsemmisültek.
+          Ilyenkor más történeti források vizsgálata
+          segíthet, de nem minden családi kapcsolat
+          igazolható teljes bizonyossággal.
+        </p>
+      </details>
+
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        routerLink="/szolgaltatasaim"
+        class="inline-flex items-center justify-center rounded-lg border border-stone-800 px-6 py-3 font-medium text-stone-900 transition hover:bg-stone-900 hover:text-white"
+      >
+        További kérdések és válaszok
+      </a>
     </div>
 
   </div>
@@ -307,12 +587,16 @@
       </p>
     }
     @else {
-      <div class="space-y-8">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 
         @for (post of posts$(); track post.id) {
           <article
             class="
-              pb-8 border-b border-[#d8c5aa] last:border-b-0
+              flex h-full flex-col
+              rounded-2xl border border-stone-200
+              bg-white p-6 shadow-sm
+              transition-all duration-300
+              hover:-translate-y-1 hover:shadow-md
             "
           >
             <h3 class="text-lg font-semibold mb-2">

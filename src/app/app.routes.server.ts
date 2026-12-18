@@ -10,7 +10,7 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server
   },
   {
-    path: 'megrendeles/:slug',
+    path: 'konzultacio/:slug',
     renderMode: RenderMode.Server
   },
   {

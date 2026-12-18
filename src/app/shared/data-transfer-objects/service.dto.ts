@@ -4,7 +4,9 @@ export interface ServiceDto {
 	slug: string;
 	shortDescription: string;
 	description: string;
+	originalPrice?: number | null;
 	price: number;
+	isUniquePrice: boolean;
 	metaTitle?: string | null;
 	metaDescription?: string | null;
 	imageUrl?: string | null;

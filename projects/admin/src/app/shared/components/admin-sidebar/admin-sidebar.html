@@ -1,34 +1,40 @@
-<div class="flex min-h-screen">
-
-  <aside
-    class="flex w-[260px] flex-col bg-gray-800 p-6 text-white"
-  >
-    <div class="mb-8">
-      <h2 class="m-0 text-2xl">
-        Gyökereim
-      </h2>
-
+<aside
+  class="flex w-full flex-col bg-gray-800 p-4 text-white lg:h-full lg:w-[260px] lg:p-6"
+  (keydown.escape)="closeMenu()"
+>
+  <div class="flex items-center justify-between gap-4 lg:mb-8">
+    <div>
+      <h2 class="m-0 text-2xl">Gyökereim</h2>
       <span class="text-sm text-gray-400">
         Adminisztráció
       </span>
     </div>
 
-    <nav class="flex flex-1 flex-col gap-1">
+    <button
+      type="button"
+      class="inline-flex min-h-11 items-center justify-center rounded-md border border-gray-600 px-4 text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:hidden"
+      aria-controls="admin-navigation"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      {{ menuOpen() ? 'Bezárás' : 'Menü' }}
+    </button>
+  </div>
 
+  <div
+    id="admin-navigation"
+    class="mt-4 flex min-h-0 max-h-[60dvh] flex-col gap-4 overflow-y-auto lg:mt-0 lg:max-h-none lg:flex lg:flex-1"
+    [class.hidden]="!menuOpen()"
+  >
+    <nav
+      aria-label="Adminisztráció"
+      class="flex flex-col gap-1 lg:flex-1"
+    >
       <a
         routerLink="/admin/vezerlopult"
         routerLinkActive="bg-white/15 text-white font-semibold"
-        class="
-          block
-          rounded-md
-          px-3.5
-          py-3
-          text-gray-200
-          no-underline
-          transition-colors
-          duration-200
-          hover:bg-white/10
-        "
+        class="block rounded-md px-3.5 py-3 text-gray-200 no-underline transition-colors hover:bg-white/10"
+        (click)="closeMenu()"
       >
         Vezérlőpult
       </a>
@@ -36,17 +42,8 @@
       <a
         routerLink="/admin/blog"
         routerLinkActive="bg-white/15 text-white font-semibold"
-        class="
-          block
-          rounded-md
-          px-3.5
-          py-3
-          text-gray-200
-          no-underline
-          transition-colors
-          duration-200
-          hover:bg-white/10
-        "
+        class="block rounded-md px-3.5 py-3 text-gray-200 no-underline transition-colors hover:bg-white/10"
+        (click)="closeMenu()"
       >
         Blog
       </a>
@@ -54,17 +51,8 @@
       <a
         routerLink="/admin/szolgaltatasok"
         routerLinkActive="bg-white/15 text-white font-semibold"
-        class="
-          block
-          rounded-md
-          px-3.5
-          py-3
-          text-gray-200
-          no-underline
-          transition-colors
-          duration-200
-          hover:bg-white/10
-        "
+        class="block rounded-md px-3.5 py-3 text-gray-200 no-underline transition-colors hover:bg-white/10"
+        (click)="closeMenu()"
       >
         Szolgáltatások
       </a>
@@ -72,17 +60,8 @@
       <a
         routerLink="/admin/megrendelesek"
         routerLinkActive="bg-white/15 text-white font-semibold"
-        class="
-          block
-          rounded-md
-          px-3.5
-          py-3
-          text-gray-200
-          no-underline
-          transition-colors
-          duration-200
-          hover:bg-white/10
-        "
+        class="block rounded-md px-3.5 py-3 text-gray-200 no-underline transition-colors hover:bg-white/10"
+        (click)="closeMenu()"
       >
         Megrendelések
       </a>
@@ -90,17 +69,8 @@
       <a
         routerLink="/admin/fajlok"
         routerLinkActive="bg-white/15 text-white font-semibold"
-        class="
-          block
-          rounded-md
-          px-3.5
-          py-3
-          text-gray-200
-          no-underline
-          transition-colors
-          duration-200
-          hover:bg-white/10
-        "
+        class="block rounded-md px-3.5 py-3 text-gray-200 no-underline transition-colors hover:bg-white/10"
+        (click)="closeMenu()"
       >
         Fájlok
       </a>
@@ -108,27 +78,21 @@
       <a
         routerLink="/admin/web-beallitasok"
         routerLinkActive="bg-white/15 text-white font-semibold"
-        class="
-          block
-          rounded-md
-          px-3.5
-          py-3
-          text-gray-200
-          no-underline
-          transition-colors
-          duration-200
-          hover:bg-white/10
-        "
+        class="block rounded-md px-3.5 py-3 text-gray-200 no-underline transition-colors hover:bg-white/10"
+        (click)="closeMenu()"
       >
         Web beállítások
       </a>
-
     </nav>
 
     <div class="border-t border-gray-700 pt-4">
-      <button type="button" (click)="logout()" class="w-full rounded-md bg-red-600 cursor-pointer px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
+      <button
+        type="button"
+        class="min-h-11 w-full cursor-pointer rounded-md bg-red-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        (click)="logout()"
+      >
         Kijelentkezés
       </button>
     </div>
-  </aside>
-</div>
+  </div>
+</aside>

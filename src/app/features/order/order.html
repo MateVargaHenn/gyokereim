@@ -9,7 +9,7 @@
             <p>Nincs megjeleníthető megrendelés.</p>
         }
         @else {
-    <p class="mb-4">A <span class="font-bold">{{ service$()?.name }}</span> szolgáltatás megrendeléséhez, kérem, adja meg az alábbi adatokat:</p>
+    <p class="mb-4">A <span class="font-bold">{{ service$()?.name }}</span> szolgáltatáshoz való konzultáció igényléséhez, kérem, adja meg az alábbi adatokat:</p>
     <div class="mb-4 flex flex-col w-full">
         <label for="customerName">Név:</label>
         <input class="bg-white" type="text" id="customerName" name="customerName" formControlName="customerName" required>
@@ -76,9 +76,9 @@
             Elfogadom az
             <a
                 class="underline"
-                routerLink="/altalanos-szerzodesi-feltetelek"
+                routerLink="/adatvedelmi-tajekoztato"
                 target="_blank">
-                Általános Szerződési Feltételeket
+                Adatvédelmi Tájékoztatót
             </a>
         </label>
 
@@ -93,14 +93,14 @@
     </div>
     @if (submitted()) {
         <p class="text-green-600 text-sm mt-1">
-            A megrendelés sikeresen elküldve!
+            A konzultációs igény sikeresen elküldve!
         </p>
     }
     @if (serverError()) {
         <p class="text-red-600 text-sm mt-1">
-            Hiba történt a megrendelés elküldése során. Kérlek, próbáld újra később.
+            Hiba történt a konzultációs igény elküldése során. Kérlek, próbáld újra később.
         </p>
     }
-    <button type="submit" class="mt-auto inline-flex justify-center items-center rounded-lg bg-stone-900 px-4 py-2 text-white font-medium hover:bg-stone-700 transition cursor-pointer">Megrendelem</button>
+    <button type="submit" class="mt-auto inline-flex justify-center items-center rounded-lg bg-stone-900 px-4 py-2 text-white font-medium hover:bg-stone-700 transition cursor-pointer">Konzultációt kérek</button>
         }
 </form>
