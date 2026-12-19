@@ -97,6 +97,16 @@
           </div>
 
           <div>
+            <dt class="text-xs font-medium uppercase text-gray-500">Rendelés összege</dt>
+            <dd class="mt-1 text-lg font-semibold text-gray-900">{{ order.price | hufPrice }}</dd>
+          </div>
+
+          <div>
+            <dt class="text-xs font-medium uppercase text-gray-500">Típus</dt>
+            <dd class="mt-1 text-sm text-gray-900">{{ order.isCustomOrder ? 'Egyedi árajánlat' : 'Csomag' }}</dd>
+          </div>
+
+          <div>
             <dt class="text-xs font-medium uppercase text-gray-500">
               Állapot
             </dt>
@@ -164,10 +174,17 @@
         </dl>
       </section>
 
+      @if (order.summary) {
+        <section class="min-w-0 rounded-lg border border-gray-200 bg-white p-4 sm:p-6 xl:col-span-2">
+          <h2 class="mb-4 text-lg font-semibold text-gray-900">Az egyedi ajánlat összefoglalója</h2>
+          <p class="whitespace-pre-line text-sm leading-6 text-gray-700 [overflow-wrap:anywhere]">{{ order.summary }}</p>
+        </section>
+      }
+
       <!-- Üzenet -->
       <section class="min-w-0 rounded-lg border border-gray-200 bg-white p-4 sm:p-6 xl:col-span-2">
         <h2 class="mb-4 text-lg font-semibold text-gray-900">
-          Üzenet
+          Megjegyzés / ügyfélüzenet
         </h2>
 
         @if (order.message) {
@@ -176,7 +193,7 @@
           </p>
         } @else {
           <p class="text-sm italic text-gray-500">
-            A megrendelő nem írt üzenetet.
+            Nincs megjegyzés.
           </p>
         }
       </section>

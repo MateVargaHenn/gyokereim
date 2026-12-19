@@ -1,12 +1,22 @@
 <section class="mx-auto w-full min-w-0 max-w-7xl">
-  <header class="mb-6 sm:mb-8">
-    <h1 class="text-2xl font-bold text-gray-900">
-      Megrendelések
-    </h1>
+  <header class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">
+        Megrendelések
+      </h1>
 
-    <p class="mt-1 text-sm text-gray-500">
-      A beérkezett szolgáltatás-megrendelések kezelése.
-    </p>
+      <p class="mt-1 text-sm text-gray-500">
+        A beérkezett szolgáltatás-megrendelések kezelése.
+      </p>
+    </div>
+
+    <a
+      routerLink="/admin/megrendelesek/uj"
+      class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-gray-900 px-4 py-3 text-sm font-medium text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+    >
+      <span aria-hidden="true">+</span>
+      Új megrendelés
+    </a>
   </header>
 
   @if (isLoading()) {
@@ -121,6 +131,10 @@
                 <span class="[overflow-wrap:anywhere]">
                   {{ order.serviceName }}
                 </span>
+                <span class="mt-1 block font-medium text-gray-900">{{ order.price | hufPrice }}</span>
+                @if (order.isCustomOrder) {
+                  <span class="mt-1 block text-xs text-gray-600">Egyedi árajánlat</span>
+                }
               </td>
 
               <td
