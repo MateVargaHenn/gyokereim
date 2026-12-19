@@ -76,6 +76,12 @@ export const routes: Routes = [
             .then(m => m.Orders)
       },
       {
+        path: 'megrendelesek/uj',
+        loadComponent: () =>
+          import('./features/order-form/order-form')
+            .then(m => m.OrderForm)
+      },
+      {
         path: 'megrendelesek/:id',
         loadComponent: () =>
           import(

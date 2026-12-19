@@ -14,12 +14,14 @@ import { DatePipe } from '@angular/common';
 import { OrdersService } from '@admincore/services/orders.service';
 import { AdminOrderDetailsDto } from '../../shared/data-transfer-objects/admin-order-details.dto';
 import { OrderStatusCode } from '../../shared/enums/order-status-code';
+import { HufPricePipe } from '../../shared/pipes/huf-price.pipe';
 
 @Component({
   selector: 'app-order-details',
   imports: [
     RouterLink,
-    DatePipe
+    DatePipe,
+    HufPricePipe
   ],
   templateUrl: './order-details.html',
   styleUrl: './order-details.css',

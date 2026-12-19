@@ -1,6 +1,9 @@
 import { OrderStatusCode } from "../enums/order-status-code";
 
 export interface AdminOrderDetailsDto {
+  price: number;
+  isCustomOrder: boolean;
+  summary: string | null;
   id: number;
   customerName: string;
   email: string;

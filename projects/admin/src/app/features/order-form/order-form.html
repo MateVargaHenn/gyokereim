@@ -1,0 +1,295 @@
+<section class="mx-auto w-full min-w-0 max-w-4xl">
+  <header class="mb-6 sm:mb-8">
+    <a
+      routerLink="/admin/megrendelesek"
+      class="mb-3 inline-flex min-h-11 items-center text-sm font-medium text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+    >
+      ← Vissza a megrendelésekhez
+    </a>
+    <h1 class="text-2xl font-bold text-gray-900">Új megrendelés</h1>
+    <p class="mt-2 text-sm text-gray-600">
+      Telefonon, e-mailben vagy személyesen egyeztetett megrendelés rögzítése.
+    </p>
+  </header>
+
+  @if (isLoading()) {
+    <p role="status" class="py-12 text-center text-gray-600">Szolgáltatások betöltése…</p>
+  } @else if (loadError()) {
+    <div role="alert" class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+      <p>{{ loadError() }}</p>
+      <button
+        type="button"
+        (click)="loadServices()"
+        class="mt-3 min-h-11 rounded-md border border-red-700 px-4 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+      >
+        Újrapróbálás
+      </button>
+    </div>
+  } @else {
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      [attr.aria-busy]="isSaving()"
+      class="space-y-5"
+      novalidate
+    >
+      <fieldset [disabled]="isSaving()" class="min-w-0 space-y-5">
+        <fieldset class="min-w-0 rounded-lg border border-gray-200 bg-white p-4 sm:p-6">
+          <legend class="px-2 text-lg font-semibold text-gray-900">Rendelés típusa</legend>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label
+              class="flex min-h-16 cursor-pointer items-center gap-3 rounded-lg border border-gray-300 p-4"
+              [class.bg-blue-50]="!isCustomOrder()"
+              [class.border-blue-700]="!isCustomOrder()"
+            >
+              <input
+                type="radio"
+                formControlName="orderType"
+                value="package"
+                class="h-4 w-4 accent-blue-700"
+              />
+              <span class="font-medium text-gray-900">Csomag</span>
+            </label>
+            <label
+              class="flex min-h-16 cursor-pointer items-center gap-3 rounded-lg border border-gray-300 p-4"
+              [class.bg-blue-50]="isCustomOrder()"
+              [class.border-blue-700]="isCustomOrder()"
+            >
+              <input
+                type="radio"
+                formControlName="orderType"
+                value="custom"
+                class="h-4 w-4 accent-blue-700"
+              />
+              <span class="font-medium text-gray-900">Egyedi árajánlat</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="min-w-0 rounded-lg border border-gray-200 bg-white p-4 sm:p-6">
+          <legend class="px-2 text-lg font-semibold text-gray-900">Megrendelő adatai</legend>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="min-w-0 sm:col-span-2">
+              <label for="order-customer-name" class="mb-2 block text-sm font-medium text-gray-900"
+                >Név *</label
+              >
+              <input
+                id="order-customer-name"
+                formControlName="customerName"
+                autocomplete="name"
+                maxlength="100"
+                required
+                class="order-input"
+                [attr.aria-invalid]="showError('customerName')"
+                [attr.aria-describedby]="showError('customerName') ? 'order-name-error' : null"
+              />
+              @if (showError('customerName')) {
+                <p id="order-name-error" class="mt-2 text-sm text-red-700">
+                  Add meg a megrendelő nevét, legfeljebb 100 karakterrel.
+                </p>
+              }
+            </div>
+            <div class="min-w-0">
+              <label for="order-email" class="mb-2 block text-sm font-medium text-gray-900"
+                >E-mail-cím *</label
+              >
+              <input
+                id="order-email"
+                type="email"
+                formControlName="email"
+                autocomplete="email"
+                maxlength="255"
+                required
+                class="order-input"
+                [attr.aria-invalid]="showError('email')"
+                [attr.aria-describedby]="showError('email') ? 'order-email-error' : null"
+              />
+              @if (showError('email')) {
+                <p id="order-email-error" class="mt-2 text-sm text-red-700">
+                  Adj meg érvényes e-mail-címet.
+                </p>
+              }
+            </div>
+            <div class="min-w-0">
+              <label for="order-phone" class="mb-2 block text-sm font-medium text-gray-900"
+                >Telefonszám *</label
+              >
+              <input
+                id="order-phone"
+                type="tel"
+                formControlName="phoneNumber"
+                autocomplete="tel"
+                maxlength="30"
+                required
+                class="order-input"
+                [attr.aria-invalid]="showError('phoneNumber')"
+                [attr.aria-describedby]="showError('phoneNumber') ? 'order-phone-error' : null"
+              />
+              @if (showError('phoneNumber')) {
+                <p id="order-phone-error" class="mt-2 text-sm text-red-700">
+                  Adj meg érvényes telefonszámot, például +36 30 123 4567.
+                </p>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="min-w-0 rounded-lg border border-gray-200 bg-white p-4 sm:p-6">
+          <legend class="px-2 text-lg font-semibold text-gray-900">
+            {{ isCustomOrder() ? 'Az egyedi ajánlat adatai' : 'Csomag és ár' }}
+          </legend>
+          <div class="space-y-5">
+            @if (isCustomOrder()) {
+              @if (customServices().length > 0) {
+                <div>
+                  <label
+                    for="order-custom-service"
+                    class="mb-2 block text-sm font-medium text-gray-900"
+                    >Kapcsolódó szolgáltatás (nem kötelező)</label
+                  >
+                  <select id="order-custom-service" formControlName="serviceId" class="order-input">
+                    <option [ngValue]="null">Általános egyedi ajánlat</option>
+                    @for (service of customServices(); track service.id) {
+                      <option [ngValue]="service.id">{{ service.name }}</option>
+                    }
+                  </select>
+                </div>
+              }
+              <div>
+                <label for="order-price" class="mb-2 block text-sm font-medium text-gray-900"
+                  >Ajánlati összeg (Ft) *</label
+                >
+                <input
+                  id="order-price"
+                  type="number"
+                  formControlName="price"
+                  min="0.01"
+                  max="999999999999.99"
+                  step="0.01"
+                  inputmode="decimal"
+                  required
+                  class="order-input sm:max-w-xs"
+                  [attr.aria-invalid]="showError('price')"
+                  [attr.aria-describedby]="showError('price') ? 'order-price-error' : null"
+                />
+                @if (showError('price')) {
+                  <p id="order-price-error" class="mt-2 text-sm text-red-700">
+                    Adj meg pozitív összeget, legfeljebb két tizedesjeggyel és 999 999 999 999,99 Ft
+                    értékig.
+                  </p>
+                }
+              </div>
+              <div>
+                <label for="order-summary" class="mb-2 block text-sm font-medium text-gray-900"
+                  >Az ajánlat összefoglalója *</label
+                >
+                <textarea
+                  id="order-summary"
+                  formControlName="summary"
+                  rows="5"
+                  maxlength="4000"
+                  required
+                  class="order-input"
+                  aria-describedby="order-summary-help order-summary-error"
+                  [attr.aria-invalid]="showError('summary')"
+                ></textarea>
+                <p id="order-summary-help" class="mt-2 text-sm text-gray-600">
+                  Írd le, milyen kutatást vagy feladatot tartalmaz az egyeztetett összeg. Legfeljebb
+                  4000 karakter.
+                </p>
+                <p id="order-summary-error" class="mt-2 text-sm text-red-700">
+                  @if (showError('summary')) {
+                    Az egyedi ajánlat összefoglalója kötelező.
+                  }
+                </p>
+              </div>
+            } @else {
+              <div>
+                <label for="order-package" class="mb-2 block text-sm font-medium text-gray-900"
+                  >Csomag *</label
+                >
+                <select
+                  id="order-package"
+                  formControlName="serviceId"
+                  required
+                  class="order-input"
+                  [attr.aria-invalid]="showError('serviceId')"
+                  [attr.aria-describedby]="showError('serviceId') ? 'order-package-error' : null"
+                >
+                  <option [ngValue]="null">Válassz csomagot…</option>
+                  @for (service of packageServices(); track service.id) {
+                    <option [ngValue]="service.id">
+                      {{ service.name }} — {{ service.price | hufPrice }}
+                    </option>
+                  }
+                </select>
+                @if (showError('serviceId')) {
+                  <p id="order-package-error" class="mt-2 text-sm text-red-700">
+                    Válassz csomagot.
+                  </p>
+                }
+                @if (packageServices().length === 0) {
+                  <p class="mt-2 text-sm text-gray-600">
+                    Nincs aktív csomag. Egyedi árajánlatot továbbra is rögzíthetsz.
+                  </p>
+                }
+              </div>
+              @if (selectedPackage(); as selectedPackage) {
+                <div class="rounded-lg bg-gray-50 p-4" aria-live="polite">
+                  <p class="text-sm text-gray-600">Csomaghoz rögzített ár</p>
+                  <p class="mt-1 text-2xl font-semibold text-gray-900">
+                    {{ selectedPackage.price | hufPrice }}
+                  </p>
+                </div>
+              }
+            }
+            <div>
+              <label for="order-message" class="mb-2 block text-sm font-medium text-gray-900"
+                >Megjegyzés (nem kötelező)</label
+              >
+              <textarea
+                id="order-message"
+                formControlName="message"
+                rows="4"
+                maxlength="4000"
+                class="order-input"
+                aria-describedby="order-message-help"
+                [attr.aria-invalid]="showError('message')"
+              ></textarea>
+              <p id="order-message-help" class="mt-2 text-sm text-gray-600">
+                Az összefoglaló és a megjegyzés a visszaigazoló e-mailben is megjelenik. Legfeljebb
+                4000 karakter.
+              </p>
+            </div>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      @if (saveError()) {
+        <p role="alert" class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          {{ saveError() }}
+        </p>
+      }
+
+      <div class="rounded-lg border border-gray-200 bg-white p-4 sm:p-6">
+        <p class="mb-4 text-sm text-gray-600">
+          Mentéskor a megrendelő e-mailes visszaigazolást kap. A *-gal jelölt mezők kötelezők.
+        </p>
+        <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+          <a
+            routerLink="/admin/megrendelesek"
+            class="inline-flex min-h-11 items-center justify-center rounded-md border border-gray-300 px-5 py-3 text-sm font-medium text-gray-800 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+            >Mégse</a
+          >
+          <button
+            type="submit"
+            [disabled]="isSaving()"
+            class="min-h-11 rounded-md bg-gray-900 px-5 py-3 text-sm font-medium text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {{ isSaving() ? 'Mentés…' : 'Megrendelés rögzítése' }}
+          </button>
+        </div>
+      </div>
+    </form>
+  }
+</section>
