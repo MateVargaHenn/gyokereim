@@ -5,7 +5,7 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
@@ -22,9 +22,11 @@ export class Login {
 
   private authenticationService = inject(AuthenticationService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   protected isLoading = signal(false);
   protected error = signal<string | null>(null);
+  protected sessionExpired = this.route.snapshot.queryParamMap.get('reason') === 'session-expired';
 
   protected loginForm = new FormGroup({
     userName: new FormControl('', {
@@ -60,7 +62,10 @@ export class Login {
       )
       .subscribe({
         next: () => {
-          this.router.navigate(['/admin']);
+          const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+          void this.router.navigateByUrl(
+            returnUrl && /^\/admin(?:[/?#]|$)/.test(returnUrl) ? returnUrl : '/admin'
+          );
         },
         error: (error: HttpErrorResponse) => {
           if (error.status === 401) {
