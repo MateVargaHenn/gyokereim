@@ -48,6 +48,12 @@
       </p>
     </div>
 
+    @if (sessionExpired) {
+      <p role="status" class="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        A munkameneted lejárt. Kérjük, jelentkezz be újra.
+      </p>
+    }
+
     <form
       [formGroup]="loginForm"
       (ngSubmit)="onSubmit()"
